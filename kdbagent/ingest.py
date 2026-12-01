@@ -20,6 +20,7 @@ from typing import Literal
 
 import pdfplumber
 from kdb_tools import guard
+from kdb_tools.bundle import load as load_bundle
 from kdb_tools.actions import Context
 from kdb_tools.actions.objects import RegisterMedia, UpsertObjects
 from kdb_tools.agent import Chunk, Quote, extraction_agent, pdf_chunks
@@ -28,7 +29,9 @@ from kdb_tools.locate import find_quote
 from kdb_tools.media import sha256_of
 from kdb_tools.tools import Checked, KdbTools
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent
+from pydantic_ai import Agent, NativeOutput, ModelRetry, RunContext
+from kdb_tools.agent import evidence, problems_with, toolset
+from pydantic_ai.exceptions import AgentRunError
 
 from kdbagent.paper_metadata import PAPERS
 
@@ -192,6 +195,33 @@ def make_agent(
 ) -> Agent[Chunk, ChunkFacts]:
     """The chunk agent. Given the kDB root, it can also call find_quote, find_value, find_cell and check_pages
     from kdb-tools, so it can look a quote up before it answers instead of being sent back."""
+    if "claude-sonnet-5.5" in getattr(model, "model_name", ""):
+        agent = Agent(
+            model,
+            deps_type=Chunk,
+            output_type=NativeOutput(ChunkFacts),
+            instructions=INSTRUCTIONS,
+            retries=5,
+            toolsets=[toolset(root)] if root is not None else [],
+            model_settings=settings or None,
+        )
+
+        @agent.output_validator
+        def evidence_is_in_the_document(
+            ctx: RunContext[Chunk],
+            out: ChunkFacts,
+        ) -> ChunkFacts:
+            problems = problems_with(ctx.deps, list(evidence(out)))
+            if problems:
+                raise ModelRetry(
+                    "This evidence is not in the document where you said it is. "
+                    "Fix or drop it and return everything again:\n"
+                    + "\n".join(problems)
+                )
+            return out
+
+        return agent
+
     return extraction_agent(
         model,
         ChunkFacts,
@@ -386,7 +416,29 @@ def ingest(
             facts.extend(saved_facts)
             continue
 
-        result = extract(agent, paper.pdf, chunk.pages, prompt)
+        try:
+            result = extract(agent, paper.pdf, chunk.pages, prompt)
+        except AgentRunError as error:
+            print(
+                f"Normal extraction failed for pages {chunk.pages}: {error}",
+                flush=True,
+            )
+            print("Retrying with a simpler extraction prompt...", flush=True)
+
+            fallback_prompt = (
+                prompt.split("\nExtract at most 3 important facts")[0]
+                + "\nExtract at most 3 important facts from this page. "
+                "Use exact quotations from the PDF. "
+                "Only report facts supported by those quotations. "
+                "If numerical table evidence cannot be quoted exactly, "
+                "extract other important supported facts instead. "
+                "Return a valid ChunkFacts response."
+            )
+
+            guard.check(fallback_prompt, context)
+            result = extract(
+                agent, paper.pdf, chunk.pages, fallback_prompt
+            )
 
         save_extraction_checkpoint(
             checkpoint_dir,
@@ -522,6 +574,9 @@ def build_dataset_row(ctx: Context, fact: Fact, evidence: dict) -> dict:
     dataset_name = model_slug(fact.entity)
 
     collection_methods = {
+        "droid": [
+            "https://kdb.aegean.ai/datasets/collection/human-collected",
+        ],
         "open-x-embodiment": [
             "https://kdb.aegean.ai/vla-datasets/collection/cross-embodiment-pooling",
             "https://kdb.aegean.ai/datasets/collection/pooled",
@@ -917,6 +972,43 @@ def write_rows(
     dataset_rows = list(datasets_by_iri.values())
     training_rows = list(training_by_iri.values())
     result_rows = list(results_by_iri.values())
+
+    # Check ontology references before submitting benchmark results.
+    known_terms = set()
+
+    if result_rows:
+        bundle = load_bundle(ctx.root)
+        known_terms = {
+            page.frontmatter["iri"]
+            for page in bundle.concepts
+            if page.frontmatter
+            and page.frontmatter.get("type") == "Term"
+            and page.frontmatter.get("iri")
+        }
+
+    valid_ontology_results = []
+
+    for row in result_rows:
+        missing_terms = [
+            (field, row[field])
+            for field in ("benchmark", "suite", "task", "embodiment")
+            if row.get(field) and row[field] not in known_terms
+        ]
+
+        if missing_terms:
+            print(
+                f"Skipping result {row['iri']}: "
+                "undefined ontology references: "
+                + ", ".join(
+                    f"{field}={iri}" for field, iri in missing_terms
+                ),
+                flush=True,
+            )
+            continue
+
+        valid_ontology_results.append(row)
+
+    result_rows = valid_ontology_results
 
     print(
         f"Prepared {len(training_rows)} training relationships"
