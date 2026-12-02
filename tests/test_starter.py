@@ -6,12 +6,13 @@ ingest with a write_rows of the student's kind, the checks, export and restore.
 """
 
 import dataclasses
+import json
 import shutil
 from pathlib import Path
 
 import pytest
 from fpdf import FPDF
-from pydantic_ai.messages import ModelResponse, RetryPromptPart, ToolCallPart
+from pydantic_ai.messages import ModelResponse, RetryPromptPart, TextPart, ToolCallPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 
 from kdb_tools import config, guard
@@ -44,12 +45,25 @@ TEAM = "team-7"
 
 
 def scripted(*outputs):
-    """A model that returns each output in turn as its final answer, and records the retry prompts it saw."""
+    """Return scripted answers and record retry prompts for native or tool output."""
     seen = []
 
     def respond(messages, info: AgentInfo) -> ModelResponse:
-        seen.extend(p.content for m in messages for p in m.parts if isinstance(p, RetryPromptPart))
-        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, outputs[min(respond.calls, len(outputs) - 1)])])
+        seen.extend(
+            p.content
+            for m in messages
+            for p in m.parts
+            if isinstance(p, RetryPromptPart)
+        )
+
+        output = outputs[min(respond.calls, len(outputs) - 1)]
+
+        if info.output_tools:
+            return ModelResponse(
+                parts=[ToolCallPart(info.output_tools[0].name, output)]
+            )
+
+        return ModelResponse(parts=[TextPart(json.dumps(output))])
 
     respond.calls = 0
 
@@ -401,9 +415,9 @@ def test_the_ask_agent_sends_back_evidence_that_is_not_on_the_row(ctx, paper):
     assert any("evidence[3]" in str(s) for s in seen) and any("made-up" in str(s) for s in seen)
 
 
-def test_commands_still_to_write_say_so(initialized, capsys):
-    assert kdb(initialized, "history") == 2
-    assert "not written yet" in capsys.readouterr().err
+def test_history_command_starts_empty(initialized, capsys):
+    assert kdb(initialized, "history") == 0
+    assert "No questions in history yet." in capsys.readouterr().out
 
 
 def test_a_missing_kdb_toml_says_to_copy_the_example(tmp_path, capsys):

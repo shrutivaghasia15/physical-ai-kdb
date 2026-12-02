@@ -1,3 +1,4 @@
+
 """The kdb command: lake init, ingest, ask, export and history.
 
 kdb finds kdb.toml in the current folder or the nearest folder above it, and the kDB in the kdb
@@ -7,6 +8,7 @@ folder next to it, so you can run it from anywhere inside your project.
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
@@ -16,7 +18,7 @@ from kdb_tools.actions import Failed
 from kdb_tools.export import ExportError, export
 from pydantic_ai.exceptions import AgentRunError
 
-from . import ask, ingest
+from . import ask, citations, history, ingest, save
 from . import lake as KL
 
 
@@ -30,8 +32,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument(
         "--kdb",
         type=Path,
-        help="the kDB bundle; default: the kdb folder next to kdb.toml",
+        help="the kDB bundle; default: the kdb folder next to it",
     )
+
     sub = p.add_subparsers(dest="cmd", required=True)
 
     lake = sub.add_parser("lake", help="set up your lake").add_subparsers(
@@ -53,65 +56,138 @@ def main(argv: list[str] | None = None) -> int:
     a = sub.add_parser("ask", help="answer a question from the lake")
     a.add_argument("question")
     a.add_argument(
-        "--show", action="store_true", help="show each cited region with its highlight"
+        "--show",
+        action="store_true",
+        help="show each cited paper, page, quote and annotated PDF path",
     )
     a.add_argument(
-        "--save", action="store_true", help="file the answer back into the lake as an Analysis row"
+        "--save",
+        action="store_true",
+        help="file the answer back into the lake as an Analysis row",
     )
 
     e = sub.add_parser(
-        "export", help="write the lake into a folder to submit, such as your shared Drive folder"
+        "export",
+        help="write the lake into a folder to submit, such as your shared Drive folder",
     )
     e.add_argument("out", type=Path)
-    sub.add_parser("history", help="list earlier questions, answers and citations")
+
+    sub.add_parser(
+        "history",
+        help="list earlier questions, answers and citations",
+    )
 
     args = p.parse_args(argv)
+
     toml = args.config or KL.find_config()
     root = args.kdb or toml.absolute().parent / "kdb"
+
     name = "lake init" if args.cmd == "lake" else args.cmd
 
     try:
-        if args.cmd == "history" or (
-            args.cmd == "ask" and (args.show or args.save)
-        ):
-            raise NotImplementedError("the SQLite history, --show and --save")
+        if args.cmd == "history":
+            records = history.list_history(root)
 
-        if args.cmd == "lake":
+            if not records:
+                print("No questions in history yet.")
+
+            for record in records:
+                print(f"\n[{record['id']}] {record['asked_at']}")
+                print(f"Question: {record['question']}")
+                print(f"Answer: {record['answer']}")
+                print(f"Snapshot: {record['snapshot']}")
+                print(f"Commit: {record['commit_hash']}")
+
+        elif args.cmd == "lake":
             for line in KL.init(toml, root, args.team):
                 print(line)
             print(f"the lake of {args.team} is ready")
+
         elif args.cmd == "export":
             print(f"exported to {export(KL.lake_config(toml), root, args.out)}")
+
         elif args.cmd == "ingest":
             return _ingest(toml, root, args)
+
         else:
             cfg = config.load(toml)
             guard.check(args.question, cfg.context)
+
             ctx = KL.open_context(toml, root, model=cfg.model)
+
             try:
                 out = ask.answer(
-                    ask.make_agent(config.model_from(cfg), config.settings_from(cfg)),
+                    ask.make_agent(
+                        config.model_from(cfg),
+                        config.settings_from(cfg),
+                    ),
                     ctx,
                     args.question,
                 )
+
+                # Capture the snapshot used to answer the question.
+                snapshot = ctx.lake.snapshot()
+
+                # Display citations and open the first highlighted PDF.
+                if args.show:
+                    citations.show_citations(ctx, out)
+
+                # Save a grounded answer as an Analysis row.
+                if args.save:
+                    analysis_iri = save.save_analysis(
+                        ctx,
+                        question=args.question,
+                        answer=out,
+                    )
+                    print(f"Saved Analysis: {analysis_iri}")
+
             finally:
                 ctx.lake.close()
-            print(out.model_dump_json(indent=1))  # yours: print each claim with its paper, page and quote
+
+            # Read the current local Git commit, if available.
+            git_result = subprocess.run(
+                ["git", "rev-parse", "HEAD"],
+                cwd=toml.absolute().parent,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+
+            commit = (
+                git_result.stdout.strip()
+                if git_result.returncode == 0
+                else None
+            )
+
+            # Store the question, answer, citations and metadata in SQLite.
+            history.save_question(
+                root=root,
+                question=args.question,
+                answer=out,
+                snapshot=snapshot,
+                commit=commit,
+            )
+
+            print(out.model_dump_json(indent=1))
 
     except NotImplementedError as e:
         print(f"kdb {name}: not written yet: {e}", file=sys.stderr)
         return 2
+
     except FileNotFoundError as e:
         if Path(e.filename or "") != toml:
             raise
+
         print(
             f"kdb {name}: there is no {toml}; copy kdb.toml.example to kdb.toml",
             file=sys.stderr,
         )
         return 1
-    except AgentRunError as e:  # the model gave up, ran out of retries or hit a usage limit
+
+    except AgentRunError as e:
         print(f"kdb {name}: the model run failed: {e}", file=sys.stderr)
         return 1
+
     except (
         KL.LakeError,
         ExportError,
@@ -122,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     ) as e:
         print(f"kdb {name}: {e}", file=sys.stderr)
         return 1
+
     return 0
 
 
@@ -133,14 +210,28 @@ def _ingest(toml: Path, root: Path, args) -> int:
         root=None,
         settings=config.settings_from(cfg),
     )
+
     ctx = KL.open_context(toml, root, model=cfg.model)
+
     try:
-        done = ingest.ingest(ctx, args.pdf, agent, cfg.context, origin=args.origin)
+        done = ingest.ingest(
+            ctx,
+            args.pdf,
+            agent,
+            cfg.context,
+            origin=args.origin,
+        )
     finally:
         ctx.lake.close()
+
     print(f"{len(done.facts)} facts, {len(done.rows)} rows written")
+
     for problem in done.checked.errors + done.checked.warnings:
-        print(f"{problem.level} {problem.rule} {problem.path}: {problem.message}")
+        print(
+            f"{problem.level} {problem.rule} "
+            f"{problem.path}: {problem.message}"
+        )
+
     return 1 if done.checked.errors else 0
 
 

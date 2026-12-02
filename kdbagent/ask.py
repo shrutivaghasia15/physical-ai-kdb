@@ -12,11 +12,14 @@ SQL over the tables), printing the citations, --show, --save and the SQLite hist
 from __future__ import annotations
 
 import functools
+import threading
 
 from kdb_tools.actions import Context
 from kdb_tools.tools import KdbTools, ToolInputError
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent, ModelRetry, RunContext
+from pydantic_ai import Agent, ModelRetry, NativeOutput, RunContext
+
+
 
 INSTRUCTIONS = (
     "You answer questions using only a lake of rows about vision-language-action robot models: papers, models, "
@@ -58,20 +61,24 @@ def make_agent(
     retries: int = 2,
 ) -> Agent[KdbTools, Answer]:
     """Add your own tools with @agent.tool; query_objects returns at most 50 rows unless asked for more."""
+    db_lock = threading.RLock()
     agent = Agent(
         model,
         deps_type=KdbTools,
-        output_type=Answer,
+        output_type=NativeOutput(Answer),
         instructions=INSTRUCTIONS,
         retries=retries,
         model_settings=settings or None,
+        max_concurrency=1,
     )
 
     @agent.tool
     @_retry
     def list_classes(ctx: RunContext[KdbTools]) -> list[dict]:
         """Every class with its status and the table that holds its rows."""
-        return ctx.deps.list_classes()
+        with db_lock:
+            return ctx.deps.list_classes()
+
 
     @agent.tool
     @_retry
@@ -82,13 +89,17 @@ def make_agent(
         limit: int = 50,
     ) -> list[dict]:
         """Rows of a class's table. where maps column names to values the column must equal, compared as text."""
-        return ctx.deps.query_objects(class_iri, where, limit)
+        with db_lock:
+            return ctx.deps.query_objects(class_iri, where, limit)
+
 
     @agent.tool
     @_retry
     def get_object(ctx: RunContext[KdbTools], iri: str) -> dict | None:
         """The row with this iri, from whichever class's table holds it, or null."""
-        return ctx.deps.get_object(iri)
+        with db_lock:
+            return ctx.deps.get_object(iri)
+
 
     @agent.output_validator
     def claims_cite_real_evidence(
@@ -96,7 +107,8 @@ def make_agent(
         answer: Answer,
     ) -> Answer:
         for c in answer.claims:
-            row = ctx.deps.get_object(c.object)
+            with db_lock:
+                row = ctx.deps.get_object(c.object)
             if row is None:
                 raise ModelRetry(f"claim cites the row {c.object}, which does not exist")
             entries = row.get("evidence") or []
