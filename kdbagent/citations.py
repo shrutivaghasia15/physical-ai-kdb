@@ -1,4 +1,3 @@
-
 """Resolve kDB evidence into readable paper citations."""
 
 from __future__ import annotations

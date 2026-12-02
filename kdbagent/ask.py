@@ -20,7 +20,6 @@ from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry, NativeOutput, RunContext
 
 
-
 INSTRUCTIONS = (
     "You answer questions using only a lake of rows about vision-language-action robot models: papers, models, "
     "datasets, training links and results. List the classes, query the rows you need, and write each sentence of "
@@ -39,7 +38,9 @@ class Claim(BaseModel):
 
 
 class Answer(BaseModel):
-    answerable: bool = Field(description="false when the rows do not contain the answer")
+    answerable: bool = Field(
+        description="false when the rows do not contain the answer"
+    )
     claims: list[Claim] = Field(default_factory=list)
     note: str = Field(default="", description="when not answerable, what is missing")
 
@@ -49,7 +50,9 @@ def _retry(fn):
     def wrapped(*args, **kwargs):
         try:
             return fn(*args, **kwargs)
-        except ToolInputError as e:  # a call the model should correct: it gets the message
+        except (
+            ToolInputError
+        ) as e:  # a call the model should correct: it gets the message
             raise ModelRetry(str(e)) from e
 
     return wrapped
@@ -79,7 +82,6 @@ def make_agent(
         with db_lock:
             return ctx.deps.list_classes()
 
-
     @agent.tool
     @_retry
     def query_objects(
@@ -92,14 +94,12 @@ def make_agent(
         with db_lock:
             return ctx.deps.query_objects(class_iri, where, limit)
 
-
     @agent.tool
     @_retry
     def get_object(ctx: RunContext[KdbTools], iri: str) -> dict | None:
         """The row with this iri, from whichever class's table holds it, or null."""
         with db_lock:
             return ctx.deps.get_object(iri)
-
 
     @agent.output_validator
     def claims_cite_real_evidence(
@@ -110,9 +110,13 @@ def make_agent(
             with db_lock:
                 row = ctx.deps.get_object(c.object)
             if row is None:
-                raise ModelRetry(f"claim cites the row {c.object}, which does not exist")
+                raise ModelRetry(
+                    f"claim cites the row {c.object}, which does not exist"
+                )
             entries = row.get("evidence") or []
-            unknown = [f"evidence[{i}]" for i in c.evidence if not 0 <= i < len(entries)]
+            unknown = [
+                f"evidence[{i}]" for i in c.evidence if not 0 <= i < len(entries)
+            ]
             if unknown:
                 raise ModelRetry(
                     f"{c.object} has no {', '.join(unknown)}; it has {len(entries)} evidence entries"

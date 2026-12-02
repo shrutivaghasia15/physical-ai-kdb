@@ -1,4 +1,3 @@
-
 """Save grounded answers as Analysis rows in the kDB."""
 
 from __future__ import annotations
@@ -23,9 +22,7 @@ def save_analysis(
     """Save an answer and its supporting evidence as an Analysis row."""
 
     if not answer.answerable or not answer.claims:
-        raise ValueError(
-            "Cannot save an unanswered question as a grounded Analysis."
-        )
+        raise ValueError("Cannot save an unanswered question as a grounded Analysis.")
 
     tools = KdbTools(ctx.root, ctx=ctx)
 
@@ -37,9 +34,7 @@ def save_analysis(
         row = tools.get_object(claim.object)
 
         if row is None:
-            raise ValueError(
-                f"Referenced row does not exist: {claim.object}"
-            )
+            raise ValueError(f"Referenced row does not exist: {claim.object}")
 
         if claim.object not in drew_on:
             drew_on.append(claim.object)
@@ -48,18 +43,14 @@ def save_analysis(
 
         for index in claim.evidence:
             if not isinstance(index, int) or not 0 <= index < len(entries):
-                raise ValueError(
-                    f"Invalid evidence index {index} for {claim.object}"
-                )
+                raise ValueError(f"Invalid evidence index {index} for {claim.object}")
 
             entry = entries[index]
 
             required = ("sha256", "page", "quote", "bbox")
 
             if not all(entry.get(field) is not None for field in required):
-                raise ValueError(
-                    f"Incomplete evidence at index {index}"
-                )
+                raise ValueError(f"Incomplete evidence at index {index}")
 
             key = (
                 entry["sha256"],
@@ -82,9 +73,7 @@ def save_analysis(
     if not evidence:
         raise ValueError("No supporting evidence was found.")
 
-    answer_text = "\n".join(
-        claim.text for claim in answer.claims
-    )
+    answer_text = "\n".join(claim.text for claim in answer.claims)
 
     # Stable IRI for the same question and answer.
     digest = hashlib.sha256(

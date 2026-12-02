@@ -1,4 +1,3 @@
-
 """Store question history in SQLite, separate from DuckLake."""
 
 from __future__ import annotations
@@ -45,20 +44,23 @@ def save_question(
             for claim in answer.claims
         ]
 
-        con.execute("""
+        con.execute(
+            """
             INSERT INTO questions (
                 asked_at, question, answer,
                 citations, snapshot, commit_hash
             )
             VALUES (?, ?, ?, ?, ?, ?)
-        """, (
-            datetime.now(timezone.utc).isoformat(),
-            question,
-            answer.model_dump_json(),
-            json.dumps(citations),
-            snapshot,
-            commit,
-        ))
+        """,
+            (
+                datetime.now(timezone.utc).isoformat(),
+                question,
+                answer.model_dump_json(),
+                json.dumps(citations),
+                snapshot,
+                commit,
+            ),
+        )
 
 
 def list_history(root: Path) -> list[dict]:

@@ -1,4 +1,3 @@
-
 """The kdb command: lake init, ingest, ask, export and history.
 
 kdb finds kdb.toml in the current folder or the nearest folder above it, and the kDB in the kdb
@@ -153,11 +152,7 @@ def main(argv: list[str] | None = None) -> int:
                 check=False,
             )
 
-            commit = (
-                git_result.stdout.strip()
-                if git_result.returncode == 0
-                else None
-            )
+            commit = git_result.stdout.strip() if git_result.returncode == 0 else None
 
             # Store the question, answer, citations and metadata in SQLite.
             history.save_question(
@@ -227,10 +222,7 @@ def _ingest(toml: Path, root: Path, args) -> int:
     print(f"{len(done.facts)} facts, {len(done.rows)} rows written")
 
     for problem in done.checked.errors + done.checked.warnings:
-        print(
-            f"{problem.level} {problem.rule} "
-            f"{problem.path}: {problem.message}"
-        )
+        print(f"{problem.level} {problem.rule} {problem.path}: {problem.message}")
 
     return 1 if done.checked.errors else 0
 
