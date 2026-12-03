@@ -54,7 +54,10 @@ def show_citations(ctx: Context, answer: Answer) -> None:
 
             print(f"\n  Evidence [{index}]")
             print(f"  Page: {entry.get('page')}")
-            print(f"  Quote: {entry.get('quote')}")
+            if entry.get("quote") is not None:
+                print(f"  Quote: {entry['quote']}")
+            if entry.get("value") is not None:
+                print(f"  Value: {entry['value']}")
             print(f"  Bounding box: {entry.get('bbox')}")
 
             if source:

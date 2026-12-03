@@ -10,7 +10,6 @@ from kdb_tools.tools import KdbTools
 
 from .ask import Answer
 
-
 ANALYSIS_CLASS = "https://kdb.aegean.ai/vla/classes/analysis"
 
 
@@ -47,28 +46,27 @@ def save_analysis(
 
             entry = entries[index]
 
-            required = ("sha256", "page", "quote", "bbox")
 
-            if not all(entry.get(field) is not None for field in required):
+            required = ("sha256", "page", "bbox")
+            if not all(entry.get(f) is not None for f in required):
+                raise ValueError(f"Incomplete evidence at index {index}")
+            if not any(entry.get(f) is not None for f in ("quote", "value")):
                 raise ValueError(f"Incomplete evidence at index {index}")
 
             key = (
                 entry["sha256"],
                 entry["page"],
-                entry["quote"],
+                entry.get("quote"),
+                entry.get("value"),
                 tuple(entry["bbox"]),
             )
-
             if key not in seen_evidence:
                 seen_evidence.add(key)
-                evidence.append(
-                    {
-                        "sha256": entry["sha256"],
-                        "page": entry["page"],
-                        "quote": entry["quote"],
-                        "bbox": entry["bbox"],
-                    }
-                )
+                evidence.append({
+                    f: entry[f]
+                    for f in ("sha256", "page", "quote", "value", "bbox")
+                    if entry.get(f) is not None
+                })
 
     if not evidence:
         raise ValueError("No supporting evidence was found.")
