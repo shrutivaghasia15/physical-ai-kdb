@@ -1,86 +1,648 @@
 %PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R
+/Producer (pypdf)
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 12 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Type /Catalog
+/Pages 2 0 R
 >>
 endobj
 4 0 obj
 <<
-/BaseFont /Symbol /Name /F3 /Subtype /Type1 /Type /Font
+/Contents 5 0 R
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font <<
+/F1 6 0 R
+/F1-0 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+/F4 10 0 R
+/F5 11 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
 >>
 endobj
 5 0 obj
 <<
-/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+/Length 7427
 >>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 60 721 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 15 Tf 19 TL (Submission 2 \227 Incremental Update Findings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 699 cm
+q
+BT 1 0 0 1 0 4 Tm 13 TL /F2 9 Tf 0 0 0 rg (Team:) Tj /F1 9 Tf ( shruti-sv3454) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 679 cm
+q
+BT 1 0 0 1 0 4 Tm 13 TL /F2 9 Tf 0 0 0 rg (Held-out paper:) Tj /F1 9 Tf ( ) Tj /F3 9 Tf (LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models) Tj /F1 9 Tf ( \(arXiv:2510.13626, v3\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 659 cm
+q
+BT 1 0 0 1 0 4 Tm 13 TL /F2 9 Tf 0 0 0 rg (Comparison:) Tj /F1 9 Tf ( Submission 1 snapshot 187 ) Tj /F4 9 Tf 13 TL (\256) Tj /F1 9 Tf 13 TL ( Submission 2 snapshot 199) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 632 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 11 Tf 15 TL (1. Incremental changes and supporting evidence) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 599 cm
+q
+BT 1 0 0 1 0 17 Tm 13 TL /F1 9 Tf 0 0 0 rg (The held-out paper ingestion produced ) Tj /F2 9 Tf (17 net record changes: 9 additions and 8 modifications) Tj /F1 9 Tf (, plus four registered) Tj T* (media records. The following page references are from the held-out LIBERO-Plus paper unless otherwise stated.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 312 cm
+q
+.917647 .937255 .956863 rg
+n 0 280 504 -18 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 5 266 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (Table) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 266 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (Record and change) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 266 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (Evidence / explanation) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 248 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (papers) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 248 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Added:) Tj /F1 7.5 Tf ( LIBERO-Plus \(2510.13626\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 248 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (Registered held-out paper, version 3) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 230 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 230 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Added:) Tj /F1 7.5 Tf ( RIPT-VLA) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 230 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 18; reinforcement-learning post-training) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 212 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 212 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Added:) Tj /F1 7.5 Tf ( WorldVLA) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 212 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 17; autoregressive action-world modeling) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 194 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 194 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Modified:) Tj /F1 7.5 Tf ( ) Tj /F4 7.5 Tf 10 TL (p) Tj /F1 7.5 Tf 10 TL (0-FAST) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 194 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 16; refined FAST tokenization description) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 176 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 176 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Modified:) Tj /F1 7.5 Tf ( NORA) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 176 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 16; added architectural information) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 158 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 158 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Modified:) Tj /F1 7.5 Tf ( OpenVLA) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 158 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (pp. 2, 15; additional model and evaluation context) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 140 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 140 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Modified:) Tj /F1 7.5 Tf ( OpenVLA-OFT) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 140 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (pp. 5\2267, 20\22621; instruction-sensitivity findings) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 122 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 122 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Modified:) Tj /F1 7.5 Tf ( UniVLA) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 122 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 17; discrete latent-action modeling) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 104 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 104 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Modified:) Tj /F1 7.5 Tf ( VLA Models) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 104 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 1; sensitivity to camera and initial-state perturbations) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 86 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (datasets) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 86 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Modified:) Tj /F1 7.5 Tf ( Open X-Embodiment) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 86 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (pp. 16\22617; expanded supporting evidence) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 68 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (trained_on) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 68 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Added:) Tj /F1 7.5 Tf ( NORA ) Tj /F4 7.5 Tf 10 TL (\256) Tj /F1 7.5 Tf 10 TL ( Open X-Embodiment) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 68 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 17; pretraining relationship) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 50 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (trained_on) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 50 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Modified:) Tj /F1 7.5 Tf ( OpenVLA ) Tj /F4 7.5 Tf 10 TL (\256) Tj /F1 7.5 Tf 10 TL ( Open X-Embodiment) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 50 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 16; role corrected from fine-tuning to pretraining) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 32 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (results) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 22 cm
+q
+BT 1 0 0 1 0 12.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Added:) Tj /F1 7.5 Tf ( RIPT-VLA, LIBERO-Plus Original,) Tj T* (LIBERO-Spatial, 85.8%) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 32 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (p. 32; exact numerical evidence cell) Tj T* ET
+Q
+Q
+q
+1 0 0 1 5 4 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (kdb.media) Tj T* ET
+Q
+Q
+q
+1 0 0 1 70 4 cm
+q
+BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf 0 0 0 rg (Added:) Tj /F1 7.5 Tf ( four registered media records) Tj T* ET
+Q
+Q
+q
+1 0 0 1 260 4 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2.5 Tm /F1 7.5 Tf 10 TL (Original paper and annotated evidence copies) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+.607843 .658824 .705882 RG
+.6 w
+n 0 262 m 504 262 l S
+.847059 .870588 .898039 RG
+.25 w
+n 0 244 m 504 244 l S
+n 0 226 m 504 226 l S
+n 0 208 m 504 208 l S
+n 0 190 m 504 190 l S
+n 0 172 m 504 172 l S
+n 0 154 m 504 154 l S
+n 0 136 m 504 136 l S
+n 0 118 m 504 118 l S
+n 0 100 m 504 100 l S
+n 0 82 m 504 82 l S
+n 0 64 m 504 64 l S
+n 0 46 m 504 46 l S
+n 0 18 m 504 18 l S
+n 0 0 m 504 0 l S
+Q
+Q
+Q
+q
+1 0 0 1 60 286 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 17 Tm /F1 9 Tf 13 TL (The modified model and dataset records retain prior evidence while incorporating more specific information from) Tj T* (LIBERO-Plus. The update is incremental rather than a replacement of the earlier knowledge base.) Tj T* ET
+Q
+Q
+ 
+
+Q
+q
+0.0 0.0 612 792 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+BT
+/F1-0 8 Tf
+9.6 TL
+ET
+BT
+1 0 0 1 54 20 Tm
+(Shruti Vaghasia  \174  NetID\072 sv3454) Tj
+T*
+ET
+Q
+
+endstream
 endobj
 6 0 obj
 <<
-/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 7 0 obj
 <<
-/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 8 0 obj
 <<
-/Author (\(anonymous\)) /CreationDate (D:20261202180523-05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261202180523-05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 9 0 obj
 <<
-/Count 1 /Kids [ 6 0 R ] /Type /Pages
+/BaseFont /Helvetica-Oblique
+/Encoding /WinAnsiEncoding
+/Name /F3
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 10 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 3017
+/BaseFont /Symbol
+/Name /F4
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+11 0 obj
+<<
+/BaseFont /Courier
+/Encoding /WinAnsiEncoding
+/Name /F5
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+12 0 obj
+<<
+/Contents 13 0 R
+/MediaBox [ 0 0 612 792 ]
+/Resources <<
+/Font <<
+/F1 6 0 R
+/F1-0 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+/F4 10 0 R
+/F5 11 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Annots [ ]
+/Parent 2 0 R
+>>
+endobj
+13 0 obj
+<<
+/Length 3896
 >>
 stream
-Gau0FD0+IQ%K;r+JM/siDbQ`n;53-#8t*7aa#W=!ja&_*Vm@RKil2\!fd3KUIXQcQP+l8VM=,U.`tCfAfEYO:!L=c8nAd?b7k9+61\g(O"4)bU!kc;X@!2o"AoGDsnZ"['!5`/p2rh;s\Yb[2n7u>TBaD$[9(DHK7S63,]YW)<GuOWc(;n*Y3F<)pL!7>f8)Fj9@hpN-i`X)qpl`\!i,BpH=Cb'Q$+$fhq\bnE)/.N<pp4b'<uJGVO7,ib,0qJqaKCA8Q<.9$(Gj?;f1$3$^A@U+FJ?oE3-m^r7R:n10tlU]p`dEOi+_Q!Z@JJ,>TL*-p>`aqpNOpG[+*\5OV@?!8Dmh"93l(5CNu>RoS42#j8scH"K6CbZ=V.Dgj'hR"RmcVo2NWf"]Ko,osI$T#-Km)qr92/%j*Gdf/4GYBO1)MkinBrEJW[*B1cj**EcXM\:aeBg6eiqQKppSi(ZP:DB@@f>?r&+rb/qtVtpZ5O5u`[*k*ChVk'k-&%]X1Do-a,o_:n:kJH*h7TKUq'O3r3Jnt`^_BIV&BW(Q3GT'fT8?AO$dFp.Jh(1+;ETpC(K8S'd/;BFK`BrME$1RE#)HhLV!m0-,#OU%[n#XkF)DB41KnE8=L[Nn&%)kHAP/*?G9"SB0*DWWb\l4(m9Ym806[pr0^VP$M'D<<G*j:NWA)-;l)@DCpG?eVj;p,t=Bk[^!i1Jt'%mlF529q_sH-2a:gDddrkZd'RW?<s9'%`40X2gjH8C'Ykk>E1qo!O:!(30*QPqdCDZarts5O,;k`:ENn)k?at[5bQL*2]ZOEp?1h#-\%&meILiJB8@8mS["?R.OCb1?l4dXSu*L=SEn%c^`m2hf_B9?[D-Lf"K)U&_TLNaJ9S!j\05"?+JI=;^a!V>mFKge9_A'?6IdMoe3;mp_6g`OA92;f>,Nq._\kaKuFu%Y:6p*L6R9med8Rt:(HqpYkh##A1QN&h"FX8XP^TKE,OMrbdp[=DoOs&0If>"OUuRS.?PQY5a@9b66VtG-N7Q<C7Xq,+<H6?!HEUg28m8dh4KMCrj$CB1DM41i)*?$7d(R\Uql,WidTYObjjL$jpbtuXp_Dj*'2RgY5V=7\F+C/S_V!Y`Rg7'Nj2J\U-fD:kUf,WH84n?\*h,W+2.qkrMApjk1nd_fV/7DfLT4G9j&3:,1D5qD53eMV@gSN."68(2Aj15AGr@UOF>6haXHI.rE,:mNtr+NbE9!+W#LYr/K<jeN61],@-]JQ7ZB=IVeuZk>^loV?EYM]/$>8G(4;<=OVO`#+9<no9-%;7a)bRsKtVahY)d:'F9C-%CjUrS+3oYl*4n!N>+PH]fCRsJN`]-tI+TN_i&'`DV[Xm3nUEX3%77)0@%1i.=<8b74%"PLoq'7u\#U^%3UYd^$mT7W%3<iQa?.0Xp1EAuK%jZ%?D2U<K_l^4c_H^JT/K&p/]]^/YY]@/`J6NDBs&5Wm>7teXuF6g:1'kG&jUrG].Mf<h>'7qN0;m09LeI2Vs_ju-,%IJ^BU^kQi]mGVEZ18b9Y&6MLqqJ1b0aq4DU7K?2:0QTmqs_mY]&:Fi)d8CrJ_OWPD%hCV%qubFK8=5s3L&#Yabs=XFN_Fdd#;,]ge_C&TLZIXU7:#2XIg_>`?h^Z.hgYnJeG,V(\BU/rd+(`E4gZd@'[rMr6IrpkeeP^#/;V9,?HZY3WE\Z=kKRPpGn$9MF=YnjXp(bulep<kmV8Bi,P.P*?VfV?bc,th0ibWoTJEhj^9ehbDd[>SX)WAl$;ORWT\C8M.!NF[b_4;NYsl+^]L?ZTt$k[%TI3JilKSN,i'7jpE5;m$d$8cP:h[5S*Zh<&+^i.km0.qEs>#pq=1H9Ms=UORk+"jd"G4XO*tlFM]o@>3ZKBRiD%`$EM;J0gqELm2tV8f=HA"Hsh"k[&'<kI,,2OU'?u(/lq?fO\;[c=O9(],J^YeJS53'ZS0dnupF0%C6Ig=MnB8(@N)q@_&57D:RC:cC%9.>/hupfak75oSC?aP_htI\u[h:L4tUD%6BV_)H5QNG0s]P+tbXOT!u()UTA0(p$%<u>L.#m@QU@)+*XU@mX9:UG0`D23%2L[P_Qu.el[&:#%4l<2sUeiff@2m)6J:Bs&]F4U.5G-He[(E[C83#bg('gK*fbraYIC'7Q\)aK?)dR%m-90DM7?IOAsEc0Vg>4J'hoR3.^0O`bq#?Ys!BF]P>HC-mOnU3O,pN6bhnZ+b",EPF3`(puOk%5"@$1K"B>JN/el'eKB"),lK2I;_6/T`cQ-^(BUo)l#,@c#<`KZDpE#Xihdna(RCoJ]2rK2VRh;lk*ROYWR-LDrtl#.[n`Ac),M<$^aX(0:Rjs9MPs-8bAnPOEhd&q!W`+2.`]!!S1it*a?"4iLnJO1KOr)2e7-!^RKGrpc6CAShK7K9")i3T2mHFUL+[l+;@/&nC3(:B`*=^"'+(4E8&roGcZ&h6;;@K+<M%VuU0V-7V"!4R@1:(8DgAM[doCb;"J_q8i[$@kI<cajSWB,g<Jn!@)Pb-/g"P[9Q-89oA&n>6bds9n78WWM$`gPSS4B[1,l_'te4p@[MTnKm[%Yl.<%HHV8RVna*V]tO(kW]E[W+Tqd-YUug&\c@E!MRML<XOUl4fTMTLgANHEo+fKt>r0<EN'VPTZf+-L`!_?ZK[o`<j>e$Qmce%0i]VCT7E"Xnd1Rb;KE0:4tA!&,di3%;8<L-5k$ah%?f2q>J[)Ig>#\*<fLu)?asA>sU.NghDT5]tbYDs#I<d@YUt?''lWfBn(S];jF]OkcVqa5\ke\pSmC;G#WR0FPr^pNK--aE+A-'_P8K,j8k%2L[!@7jp/A&UJQ<#IYFs`[P/lh4Y"D`m/Kl$nRMO<M\eR-JN<;kZ>G+.[cp"LRn[8Ee`i=fKcK$Er>Z,E*on?M;DB@Q]?d"kZ1Gepc*9Vg[KQ\idd@-U`?V>10QeQPeajha0JGo^VQr(apd'4ph:+!dotZb]XU>d:m;j``&L@99k=?&d\)<WD8K(X`<\<,t$f:dlhu`;W~>endstream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 60 725 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 11 Tf 15 TL (2. Findings, revisions, and contradictions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 679 cm
+q
+BT 1 0 0 1 0 30 Tm 13 TL /F2 9 Tf 0 0 0 rg (Robustness:) Tj /F1 9 Tf ( LIBERO-Plus reports sensitivity of VLA performance to perturbations, including camera viewpoint and robot) Tj T* (initial-state changes \(p. 1\). This qualifies interpretations of results measured under original conditions: an original-setting) Tj T* (success rate is not, by itself, evidence of robustness under perturbations.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 633 cm
+q
+BT 1 0 0 1 0 30 Tm 13 TL /F2 9 Tf 0 0 0 rg (Training-role correction:) Tj /F1 9 Tf ( The OpenVLA ) Tj /F4 9 Tf 13 TL (\256) Tj /F1 9 Tf 13 TL ( Open X-Embodiment relationship was changed from ) Tj /F5 9 Tf (fine-tuning) Tj /F1 9 Tf ( to) Tj T* /F5 9 Tf (pretraining) Tj /F1 9 Tf (, supported by LIBERO-Plus p. 16. This corrects the database's training-role classification; it does not) Tj T* (establish that OpenVLA was never fine-tuned on other data.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 600 cm
+q
+BT 1 0 0 1 0 17 Tm 13 TL /F2 9 Tf 0 0 0 rg (Additional grounded knowledge:) Tj /F1 9 Tf ( RIPT-VLA's reinforcement-learning post-training \(p. 18\), WorldVLA's action-world) Tj T* (modeling \(p. 17\), and NORA's Open X-Embodiment pretraining \(p. 17\) extend the original knowledge base.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 567 cm
+q
+BT 1 0 0 1 0 17 Tm 13 TL /F1 9 Tf 0 0 0 rg (No definitive claim-level contradiction supported by two separately identified conflicting sources was established.) Tj T* (Consequently, no ) Tj /F5 9 Tf (contested) Tj /F1 9 Tf ( rows were created; the table contains zero rows at both snapshots.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 540 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 4 Tm /F2 11 Tf 15 TL (3. Evidence corrections and reproducibility) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 494 cm
+q
+BT 1 0 0 1 0 30 Tm 13 TL /F1 9 Tf 0 0 0 rg (Three incomplete LIBERO-Plus Results\227OpenVLA 1.1%, OpenVLA-OFT 59.7%, and OpenVLA-OFT 97.1%\227were) Tj T* (removed through a logged ) Tj /F5 9 Tf (DeleteObjects) Tj /F1 9 Tf ( action. Their required experimental conditions were incomplete, and the) Tj T* (evidence referenced broad table rows rather than individual numerical cells.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 435 cm
+q
+BT 1 0 0 1 0 43 Tm 13 TL /F1 9 Tf 0 0 0 rg (The retained RIPT-VLA ) Tj /F2 9 Tf (85.8%) Tj /F1 9 Tf ( Result was corrected through logged ) Tj /F5 9 Tf (UpsertObjects) Tj /F1 9 Tf ( actions. It specifies the) Tj T* (LIBERO-Spatial suite, original LIBERO-Plus setting, pick-and-place task, and Franka Panda embodiment. Its numerical) Tj T* (evidence is on ) Tj /F2 9 Tf (page 32) Tj /F1 9 Tf (, bounding box ) Tj /F5 9 Tf ([467.54, 504.71, 484.97, 514.67]) Tj /F1 9 Tf (. The matching annotated PDF was) Tj T* (registered through ) Tj /F5 9 Tf (RegisterMedia) Tj /F1 9 Tf (.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 402 cm
+q
+BT 1 0 0 1 0 17 Tm -0.058941 Tw 13 TL /F2 9 Tf 0 0 0 rg (Validation:) Tj /F1 9 Tf ( ) Tj /F5 9 Tf (okf-validate) Tj /F1 9 Tf (: 0 errors, 0 warnings; ) Tj /F5 9 Tf (okf-ground) Tj /F1 9 Tf (: 0 errors, 0 warnings; ) Tj /F5 9 Tf (okf-diff) Tj /F1 9 Tf ( \(187 ) Tj /F4 9 Tf 13 TL (\256) Tj /F1 9 Tf 13 TL ( 199\): 0 errors, 17) Tj T* 0 Tw (informational warnings.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 60 356 cm
+q
+BT 1 0 0 1 0 30 Tm 13 TL /F2 9 Tf 0 0 0 rg (Baseline verification:) Tj /F1 9 Tf ( Snapshot 187 was independently restored from the Submission 1 export. It contains 30 paper) Tj T* (records and no held-out paper record. Snapshot 199 was independently restored from the final Submission 2 export and) Tj T* (contains 31 paper records, including LIBERO-Plus. Both export archives passed integrity checks.) Tj T* ET
+Q
+Q
+ 
+
+Q
+q
+0.0 0.0 612 792 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+BT
+/F1-0 8 Tf
+9.6 TL
+ET
+BT
+1 0 0 1 54 20 Tm
+(Shruti Vaghasia  \174  NetID\072 sv3454) Tj
+T*
+ET
+Q
+
+endstream
 endobj
 xref
-0 11
+0 14
 0000000000 65535 f 
-0000000061 00000 n 
-0000000122 00000 n 
-0000000229 00000 n 
-0000000341 00000 n 
-0000000418 00000 n 
-0000000523 00000 n 
-0000000717 00000 n 
-0000000785 00000 n 
-0000001065 00000 n 
-0000001124 00000 n 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000120 00000 n 
+0000000169 00000 n 
+0000000434 00000 n 
+0000007913 00000 n 
+0000008020 00000 n 
+0000008127 00000 n 
+0000008239 00000 n 
+0000008354 00000 n 
+0000008432 00000 n 
+0000008538 00000 n 
+0000008805 00000 n 
 trailer
 <<
-/ID 
-[<6e61eceb6e7da048b557dd4ebe85514b><6e61eceb6e7da048b557dd4ebe85514b>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 8 0 R
-/Root 7 0 R
-/Size 11
+/Size 14
+/Root 3 0 R
+/Info 1 0 R
 >>
 startxref
-4233
+12754
 %%EOF
