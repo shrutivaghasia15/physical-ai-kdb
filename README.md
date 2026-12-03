@@ -404,3 +404,66 @@ project adds and describes its seed ontology.
 uv sync
 uv run pytest
 ```
+
+## Team shruti-sv3454 — Agent Reproduction Guide
+
+**Student:** Shruti Vaghasia
+**NetID:** sv3454
+
+This project implements a grounded VLA knowledge database and an agent
+that answers questions using cited research evidence.
+
+### Setup
+
+1. Run `uv sync` from the repository root.
+2. Configure `base_url`, `model`, and `api_key_env` in `kdb.toml`.
+3. Set the API key environment variable locally. Never commit API keys.
+4. Restore the submitted DuckLake export:
+
+    uv run okf-restore /path/to/shruti-sv3454-199 /path/to/restored-lake
+
+5. Add the model configuration above `[lake]` in the restored `kdb.toml`.
+
+### Agent demonstration
+
+Run these commands from the repository root, replacing the configuration path
+with your restored database location.
+
+**Grounded question answering:**
+
+    uv run kdb --config /path/to/restored-lake/kdb.toml --kdb ./kdb ask "What is RIPT-VLA's success rate on LIBERO-Spatial?"
+
+Expected answer: **85.8%**, supported by page 32 of LIBERO-Plus.
+
+**Display evidence and annotated PDF:**
+
+    uv run kdb --config /path/to/restored-lake/kdb.toml --kdb ./kdb ask --show "What is RIPT-VLA's success rate on LIBERO-Spatial?"
+
+**Save an Analysis record:**
+
+    uv run kdb --config /path/to/restored-lake/kdb.toml --kdb ./kdb ask --save "What is RIPT-VLA's success rate on LIBERO-Spatial?"
+
+**View question history:**
+
+    uv run kdb --config /path/to/restored-lake/kdb.toml --kdb ./kdb history
+
+The agent also returns `answerable: false` when the database lacks
+supporting evidence. Saving an answer creates a new DuckLake snapshot.
+
+### Verified submissions
+
+- Submission 1: snapshot **187**, containing 30 papers.
+- Submission 2: snapshot **199**, containing 31 papers.
+- Findings report: `submission2/findings.pdf`.
+- Annotated held-out paper: `kdb/annotated/2510.13626.pdf`.
+
+Validation commands:
+
+    uv run okf-validate kdb --lake-config /path/to/restored-lake/kdb.toml
+    uv run okf-ground kdb --lake-config /path/to/restored-lake/kdb.toml
+    uv run okf-diff kdb --lake-config /path/to/restored-lake/kdb.toml --snapshots 187 199
+    uv run pytest -q
+
+Both exports were independently restored. The final Submission 2 database
+passed validation and grounding with zero errors and zero warnings.
+The snapshot comparison reported zero errors and 17 informational warnings.
