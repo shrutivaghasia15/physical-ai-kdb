@@ -1143,3 +1143,44 @@ def test_write_rows_skips_excluded_models(monkeypatch):
         "https://kdb.aegean.ai/vla/classes/paper"
     )
     assert len(written) == 1
+
+
+def test_build_result_row_distinguishes_original_and_aggregate():
+    evidence = {
+        "sha256": "test-sha",
+        "page": 32,
+        "value": "85.8",
+        "bbox": [467.54, 504.71, 484.97, 514.67],
+    }
+
+    common = {
+        "entity": "RIPT-VLA",
+        "kind": "benchmark",
+        "sentence": "RIPT-VLA reports a LIBERO-Plus result.",
+        "quote": "85.8",
+        "page": 32,
+        "result_model": "RIPT-VLA",
+        "result_benchmark": "libero-plus",
+        "result_suite": "libero-spatial",
+        "result_task": "robot-manipulation",
+        "result_embodiment": "franka-panda",
+        "result_value": 85.8,
+        "result_metric": "Total success rate (%)",
+    }
+
+    aggregate = build_result_row(
+        TestContext(),
+        Fact(**common, result_condition="aggregate"),
+        evidence,
+    )
+    original = build_result_row(
+        TestContext(),
+        Fact(**common, result_condition="original"),
+        evidence,
+    )
+
+    assert "-aggregate-" in aggregate["iri"]
+    assert "(Aggregate)" in aggregate["title"]
+    assert "-original-" in original["iri"]
+    assert "(Original)" in original["title"]
+    assert aggregate["iri"] != original["iri"]

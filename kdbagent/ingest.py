@@ -80,6 +80,14 @@ class Fact(Quote):
         ),
     )
 
+    result_condition: Literal["original", "aggregate", "perturbed"] | None = Field(
+        default=None,
+        description=(
+            "Original means unperturbed evaluation; aggregate means a total "
+            "across multiple perturbation conditions; perturbed means a "
+            "specific perturbation was applied. Use None when unclear."
+        ),
+    )
     result_value: float | None = None
     result_metric: str | None = None
     result_trials: int | None = None
@@ -130,8 +138,17 @@ INSTRUCTIONS = (
     "evaluation, such as camera viewpoint, robot initial state, "
     "language instruction, light conditions, background texture, "
     "sensor noise, or object layout. "
-    "For original or unperturbed evaluations, set "
+    "Set result_condition to original only for explicitly "
+    "unperturbed evaluations. "
+    "Set result_condition to aggregate for totals across "
+    "multiple perturbation conditions. "
+    "Set result_condition to perturbed when one specific "
+    "perturbation is applied. "
+    "Use None when the evaluation condition is unclear. "
+    "For original and aggregate results, set "
     "result_perturbation to None. "
+    "For perturbed results, identify the specific "
+    "result_perturbation. "
     "Never invent a perturbation or benchmark suite. "
     "Set result_value to the reported numerical value "
     "and result_metric to its measurement name and units. "
@@ -451,10 +468,13 @@ def ingest(
             "and trial count when supported by the page text. "
             "Identify the benchmark suite only when a genuine "
             "task suite is explicitly reported. "
-            "Identify the perturbation condition separately "
-            "using result_perturbation. "
-            "Use None for result_perturbation when the evaluation "
-            "uses original, unperturbed inputs. "
+            "Identify the evaluation condition separately "
+            "using result_condition: original for explicitly "
+            "unperturbed inputs, aggregate for totals across "
+            "multiple perturbations, and perturbed for one "
+            "specific perturbation. Use None when unclear. "
+            "Set result_perturbation only for a specific "
+            "perturbation; otherwise use None. "
             "Do not classify perturbations as benchmark suites. "
             "Read the table row and column headings carefully. "
             "Do not confuse the success rate with its standard "
@@ -786,7 +806,23 @@ def build_result_row(
         if perturbation_name is None:
             raise ValueError(f"Unknown perturbation: {fact.result_perturbation}")
 
-    condition_name = perturbation_name or "original"
+    condition = fact.result_condition
+
+    if condition == "perturbed" and perturbation_name is None:
+        raise ValueError("Perturbed result requires result_perturbation")
+
+    if condition in ("original", "aggregate") and perturbation_name is not None:
+        raise ValueError(
+            f"{condition.capitalize()} result cannot have result_perturbation"
+        )
+
+    if condition is None and perturbation_name is not None:
+        condition = "perturbed"
+
+    condition_name = (
+        perturbation_name if condition == "perturbed"
+        else condition or "unspecified"
+    )
 
     result_id = (
         f"{model_name}-{benchmark_name}-"
@@ -794,7 +830,11 @@ def build_result_row(
         f"{metric_name}-{fact.result_value}"
     )
 
-    condition_title = fact.result_perturbation if perturbation_name else "Original"
+    condition_title = (
+        fact.result_perturbation if condition == "perturbed"
+        else condition.capitalize() if condition is not None
+        else "Unspecified"
+    )
 
     row = {
         "iri": f"{ctx.iri_base}results/{result_id}",
