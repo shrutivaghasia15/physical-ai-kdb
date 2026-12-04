@@ -24,7 +24,7 @@ The held-out paper ingestion produced **17 net record changes: 9 additions and 8
 | datasets | **Modified:** Open X-Embodiment | pp. 16–17; expanded supporting evidence |
 | trained_on | **Added:** NORA → Open X-Embodiment | p. 17; pretraining relationship |
 | trained_on | **Modified:** OpenVLA → Open X-Embodiment | p. 16; role corrected from fine-tuning to pretraining |
-| results | **Added:** RIPT-VLA, LIBERO-Plus Original, LIBERO-Spatial, 85.8% | p. 32; exact numerical evidence cell |
+| results | **Added at snapshot 199:** RIPT-VLA, 85.8%, initially labeled Original (later corrected to Aggregate) | p. 32; exact numerical evidence cell |
 | kdb.media | **Added:** four registered media records | Original paper and annotated evidence copies |
 
 The modified model and dataset records retain prior evidence while incorporating more specific information from LIBERO-Plus. The update is incremental rather than a replacement of the earlier knowledge base.
@@ -43,7 +43,7 @@ No definitive claim-level contradiction supported by two separately identified c
 
 Three incomplete LIBERO-Plus Results—OpenVLA 1.1%, OpenVLA-OFT 59.7%, and OpenVLA-OFT 97.1%—were removed through a logged `DeleteObjects` action. Their required experimental conditions were incomplete, and the evidence referenced broad table rows rather than individual numerical cells.
 
-The retained RIPT-VLA **85.8%** Result was corrected through logged `UpsertObjects` actions. It specifies the LIBERO-Spatial suite, original LIBERO-Plus setting, pick-and-place task, and Franka Panda embodiment. Its numerical evidence is on **page 32**, bounding box `[467.54, 504.71, 484.97, 514.67]`. The matching annotated PDF was registered through `RegisterMedia`.
+At snapshot 199, the RIPT-VLA **85.8%** Result was labeled Original. Subsequent manual review established that this is an **Aggregate** result across perturbation conditions (p. 32), not the Original success rate. The correct LIBERO-Plus Original result is **97.5%** (Table 1, p. 3). After snapshot 199, the mislabeled record was replaced through logged actions with an Aggregate record retaining the page-32 numerical evidence at `[467.54, 504.71, 484.97, 514.67]`. The 97.5% record was not retained because its required suite and embodiment conditions could not be fully supported. These later corrections are not included in the snapshot 187 → 199 diff.
 
 **Validation:** `okf-validate`: 0 errors, 0 warnings; `okf-ground`: 0 errors, 0 warnings; `okf-diff` (187 → 199): 0 errors, 17 informational warnings.
 
