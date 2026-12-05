@@ -6,7 +6,7 @@
 - Set PATH if necessary:
   export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 - Use the restored lake for snapshot validation and the test lake for saving analyses.
-- The submitted historical database ends at snapshot 199; the working lake includes later improvements.
+- The final submitted database is snapshot 201, after corrections to the experimental-condition labeling.
 - Never modify the original Submission 1 or Submission 2 exports.
 
 ## 1. Introduction (30 seconds)
@@ -78,7 +78,7 @@ Say:
 "I held out the final paper and ingested it after the initial 30 papers. The database snapshots allow us to inspect exactly what changed."
 
 Run:
-  uv run okf-diff kdb --lake-config "$HOME/my-kdb-recovery/restore-verification/kdb.toml" --snapshots 187 199
+  uv run okf-diff kdb --lake-config "$HOME/my-kdb-recovery/restore-verification/kdb.toml" --snapshots 187 201
 
 Expected:
 - 0 errors

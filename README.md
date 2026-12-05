@@ -39,7 +39,7 @@ Each grounded claim links to its source paper, page, and evidence region.
 | Component | Verified result |
 |---|---|
 | Submission 1 | Snapshot 187; 30 papers |
-| Submission 2 | Snapshot 199; 31 papers |
+| Submission 2 | Snapshot 201; 31 papers |
 | Research PDFs | 31 |
 | Annotated PDFs | 31 |
 | Automated tests | 73 passed |
@@ -474,7 +474,7 @@ that answers questions using cited research evidence.
 3. Set the API key environment variable locally. Never commit API keys.
 4. Restore the submitted DuckLake export:
 
-    uv run okf-restore /path/to/shruti-sv3454-199 /path/to/restored-lake
+    uv run okf-restore /path/to/shruti-sv3454-201 /path/to/restored-lake
 
 5. Add the model configuration above `[lake]` in the restored `kdb.toml`.
 
@@ -507,7 +507,7 @@ supporting evidence. Saving an answer creates a new DuckLake snapshot.
 ### Verified submissions
 
 - Submission 1: snapshot **187**, containing 30 papers.
-- Submission 2: snapshot **199**, containing 31 papers.
+- Submission 2: snapshot **201**, containing 31 papers.
 - Findings report: `submission2/findings.pdf`.
 - Annotated held-out paper: `kdb/annotated/2510.13626.pdf`.
 
@@ -515,7 +515,7 @@ Validation commands:
 
     uv run okf-validate kdb --lake-config /path/to/restored-lake/kdb.toml
     uv run okf-ground kdb --lake-config /path/to/restored-lake/kdb.toml
-    uv run okf-diff kdb --lake-config /path/to/restored-lake/kdb.toml --snapshots 187 199
+    uv run okf-diff kdb --lake-config /path/to/restored-lake/kdb.toml --snapshots 187 201
     uv run pytest -q
 
 Both exports were independently restored. The final Submission 2 database
