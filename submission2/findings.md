@@ -8,7 +8,7 @@
 
 ## 1. Incremental changes and supporting evidence
 
-The held-out paper ingestion produced **17 net record changes: 9 additions and 8 modifications**, plus four registered media records. The following page references are from the held-out LIBERO-Plus paper unless otherwise stated.
+The held-out paper ingestion produced **17 net changes: 9 additions (including four media records) and 8 modifications**. The following page references are from the held-out LIBERO-Plus paper unless otherwise stated.
 
 | Table | Record and change | Evidence / explanation |
 |---|---|---|
