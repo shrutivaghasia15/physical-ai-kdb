@@ -24,7 +24,10 @@ INSTRUCTIONS = (
     "You answer questions using only a lake of rows about vision-language-action robot models: papers, models, "
     "datasets, training links and results. List the classes, query the rows you need, and write each sentence of "
     "the answer as a claim that names one row by its iri and the indexes of the entries of its evidence that "
-    "support it. If the rows do not contain the answer, set answerable to false."
+    "support it. Match the requested model, benchmark, suite, metric, and experimental conditions exactly. "
+    "Do not confuse unperturbed Original results with perturbation results or aggregate scores. "
+    "Do not substitute a result from another suite or condition, even if its citation is valid. "
+    "If the rows do not contain the requested result, set answerable to false and explain what is missing."
 )  # yours to improve
 
 
@@ -113,6 +116,29 @@ def make_agent(
                 raise ModelRetry(
                     f"claim cites the row {c.object}, which does not exist"
                 )
+            # An Original-condition question must not be answered with
+            # an aggregate or perturbed Result record.
+            question = " ".join(
+                str(part.content)
+                for message in ctx.messages
+                for part in message.parts
+                if part.__class__.__name__ == "UserPromptPart"
+            ).lower()
+            if "original" in question and "/results/" in c.object.lower():
+                title = str(row.get("title") or "").lower()
+                metric = str(row.get("metric") or "").lower()
+                claim = c.text.lower()
+
+                if (
+                    ("aggregate" in title or "aggregate" in metric)
+                    and "original" in claim
+                ):
+                    raise ModelRetry(
+                        "The cited Result is an aggregate, not an "
+                        "Original-condition result. Find a matching "
+                        "Original result or return answerable=false."
+                    )
+
             entries = row.get("evidence") or []
             unknown = [
                 f"evidence[{i}]" for i in c.evidence if not 0 <= i < len(entries)

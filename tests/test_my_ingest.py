@@ -453,7 +453,13 @@ def test_write_rows_collects_result_without_saving(ctx):
 
     assert real_pdf.exists(), "OpenVLA PDF not found"
 
-    registered_paper = register(ctx, real_pdf)
+    # Copy the real paper into the temporary test project so
+    # annotation generation cannot overwrite the repository PDF.
+    import shutil
+    test_pdf = ctx.root / "papers" / real_pdf.name
+    test_pdf.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(real_pdf, test_pdf)
+    registered_paper = register(ctx, test_pdf)
 
     fact = Fact(
         entity="OpenVLA",
@@ -689,7 +695,13 @@ def test_real_openvla_result_in_temporary_lake(ctx):
 
     shutil.copytree(source, destination, dirs_exist_ok=True)
 
-    registered_paper = register(ctx, real_pdf)
+    # Copy the real paper into the temporary test project so
+    # annotation generation cannot overwrite the repository PDF.
+    import shutil
+    test_pdf = ctx.root / "papers" / real_pdf.name
+    test_pdf.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(real_pdf, test_pdf)
+    registered_paper = register(ctx, test_pdf)
 
     model_fact = Fact(
         entity="OpenVLA",
@@ -754,7 +766,13 @@ def test_result_without_task_or_embodiment(ctx):
     project_root = Path(__file__).resolve().parents[1]
     real_pdf = project_root / "kdb" / "papers" / "2406.09246.pdf"
 
-    registered_paper = register(ctx, real_pdf)
+    # Copy the real paper into the temporary test project so
+    # annotation generation cannot overwrite the repository PDF.
+    import shutil
+    test_pdf = ctx.root / "papers" / real_pdf.name
+    test_pdf.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(real_pdf, test_pdf)
+    registered_paper = register(ctx, test_pdf)
 
     model_fact = Fact(
         entity="OpenVLA",

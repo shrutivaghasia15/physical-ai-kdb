@@ -35,7 +35,7 @@ Say:
 "The agent answers questions using structured database records rather than relying only on model-generated knowledge."
 
 Run:
-  PYDANTIC_AI_NO_BANNER=1 uv run kdb ask --show "How does OpenVLA-OFT improve upon OpenVLA in terms of action prediction throughput and LIBERO-Long success rate?"
+  PYDANTIC_AI_NO_BANNER=1 uv run kdb --config "$HOME/my-kdb-agent/kdb.toml" --kdb ./kdb ask --show "How does OpenVLA-OFT improve upon OpenVLA in terms of action prediction throughput and LIBERO-Long success rate?"
 
 Show:
 - OpenVLA: 4.2 Hz

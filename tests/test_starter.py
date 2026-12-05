@@ -32,6 +32,7 @@ from kdbagent import lake as KL
 STARTER = Path(__file__).resolve().parents[1]
 QUOTE = "OpenVLA is trained on 970k robot episodes."
 RESULT_QUOTE = "OpenVLA reaches 53.7 percent success on LIBERO-Long."
+RIPT_QUOTE = "RIPT-VLA aggregate success rate: 85.8%."
 TERM_QUOTES = {  # (kind, slug, label): a sentence of the paper that defines the term
     ("tasks", "pick-and-place", "Pick and place"): "The robot picks up an object and places it in a basket.",
     ("benchmarks", "libero", "LIBERO"): "LIBERO is a benchmark for lifelong robot learning.",
@@ -81,7 +82,7 @@ def paper(tmp_path):
     pdf = FPDF(unit="pt", format="letter")
     pdf.add_page()
     pdf.set_font("Helvetica", size=10)
-    for n, line in enumerate([QUOTE, RESULT_QUOTE, *TERM_QUOTES.values()]):
+    for n, line in enumerate([QUOTE, RESULT_QUOTE, RIPT_QUOTE, *TERM_QUOTES.values()]):
         pdf.text(72, 100 + 20 * n, line)
     path = tmp_path / "project" / "kdb" / "papers" / "2406.09246.pdf"
     path.parent.mkdir(parents=True)
@@ -394,6 +395,17 @@ def test_kdb_ingest_says_write_rows_is_yours(
 
 # --- ask ---
 
+def test_ask_instructions_distinguish_experimental_conditions():
+    """The answering agent must distinguish Original and aggregate results."""
+    instructions = ask.INSTRUCTIONS.lower()
+
+    assert "experimental conditions" in instructions
+    assert "original" in instructions
+    assert "aggregate" in instructions
+    assert "another suite or condition" in instructions
+    assert "answerable to false" in instructions
+
+
 def test_the_ask_agent_reads_rows_not_pages():
     agent = ask.make_agent(scripted({"answerable": False})[0])
     names = {name for ts in agent.toolsets for name in getattr(ts, "tools", {})}
@@ -413,6 +425,113 @@ def test_the_ask_agent_sends_back_evidence_that_is_not_on_the_row(ctx, paper):
     answer = ask.answer(ask.make_agent(model, retries=3), ctx, "What was OpenVLA trained on?")
     assert answer.claims[0].evidence == [0]
     assert any("evidence[3]" in str(s) for s in seen) and any("made-up" in str(s) for s in seen)
+
+
+def test_ask_rejects_aggregate_result_for_original_question(ctx, paper):
+    """A valid citation must not substitute an aggregate result for Original."""
+    RegisterMedia().submit(ctx, {
+        "path": "papers/2406.09246.pdf",
+        "origin": "https://arxiv.org/abs/2406.09246",
+    })
+
+    sha = M.sha256_of(paper.read_bytes())
+    iri = ctx.iri_base + "results/ript-vla-aggregate-85.8"
+
+    UpsertObjects().submit(ctx, {
+        "class_iri": RESULT,
+        "rows": [{
+            "iri": iri,
+            "title": "RIPT-VLA aggregate success rate: 85.8%",
+            "task": ROBOTICS + "tasks/pick-and-place",
+            "benchmark": ROBOTICS + "benchmarks/libero",
+            "suite": ROBOTICS + "benchmarks/libero-long",
+            "embodiment": ROBOTICS + "embodiments/franka-panda",
+            "trials_reported": False,
+            "value": 85.8,
+            "metric": "aggregate success rate",
+            "evidence": [{
+                "sha256": sha,
+                "page": 1,
+                "bbox": [72, 140, 400, 155],
+                "quote": RIPT_QUOTE,
+            }],
+        }],
+    })
+
+    wrong_claim = {
+        "text": "RIPT-VLA's Original success rate is 85.8%.",
+        "object": iri,
+        "evidence": [0],
+    }
+
+    model, seen = scripted(
+        {"answerable": True, "claims": [wrong_claim]},
+        {"answerable": False, "claims": [],
+         "note": "No Original-condition result is available."},
+    )
+
+    result = ask.answer(
+        ask.make_agent(model, retries=2),
+        ctx,
+        "What is RIPT-VLA's Original success rate?",
+    )
+
+    assert result.answerable is False
+    assert seen, "Expected a validation retry for the condition mismatch"
+
+
+def test_ask_allows_aggregate_claim_in_comparison_question(ctx, paper):
+    """An aggregate claim is valid in a question comparing conditions."""
+    RegisterMedia().submit(ctx, {
+        "path": "papers/2406.09246.pdf",
+        "origin": "https://arxiv.org/abs/2406.09246",
+    })
+
+    sha = M.sha256_of(paper.read_bytes())
+    iri = ctx.iri_base + "results/ript-vla-aggregate-85.8"
+
+    UpsertObjects().submit(ctx, {
+        "class_iri": RESULT,
+        "rows": [{
+            "iri": iri,
+            "title": "RIPT-VLA aggregate success rate: 85.8%",
+            "task": ROBOTICS + "tasks/pick-and-place",
+            "benchmark": ROBOTICS + "benchmarks/libero",
+            "suite": ROBOTICS + "benchmarks/libero-long",
+            "embodiment": ROBOTICS + "embodiments/franka-panda",
+            "trials_reported": False,
+            "value": 85.8,
+            "metric": "aggregate success rate",
+            "evidence": [{
+                "sha256": sha,
+                "page": 1,
+                "bbox": [72, 140, 400, 155],
+                "quote": RIPT_QUOTE,
+            }],
+        }],
+    })
+
+    claim = {
+        "text": "RIPT-VLA's aggregate success rate is 85.8%.",
+        "object": iri,
+        "evidence": [0],
+    }
+
+    model, seen = scripted({
+        "answerable": True,
+        "claims": [claim],
+    })
+
+    result = ask.answer(
+        ask.make_agent(model),
+        ctx,
+        "Compare RIPT-VLA's Original and aggregate success rates. "
+        "What aggregate result is available?",
+    )
+
+    assert result.answerable is True
+    assert result.claims[0].object == iri
+    assert not seen
 
 
 def test_history_command_starts_empty(initialized, capsys):
