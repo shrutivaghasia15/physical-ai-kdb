@@ -10,6 +10,48 @@ A tool confirms that the evidence is there. The kDB holds the types, as pages in
 model, dataset and result is a row in a lake on your own machine, and every change to either is a
 logged action.
 
+## Team shruti-sv3454 — Implementation and Results
+
+**Student:** Shruti Vaghasia | **NetID:** sv3454
+
+This implementation builds an evidence-grounded Physical AI knowledge
+database from **31 robotics research papers**, with **31 annotated PDFs**.
+
+The Pydantic-AI agents extract structured facts about models, datasets,
+training relationships, and experimental results. DuckLake stores the
+records and action history, while the OKF ontology defines their types.
+Each grounded claim links to its source paper, page, and evidence region.
+
+### Verified project results
+
+| Component | Verified result |
+|---|---|
+| Submission 1 | Snapshot 187; 30 papers |
+| Submission 2 | Snapshot 199; 31 papers |
+| Research PDFs | 31 |
+| Annotated PDFs | 31 |
+| Automated tests | 73 passed |
+| Structural validation | 0 errors, 0 warnings |
+| Evidence grounding | 0 errors, 0 warnings |
+| Historical snapshot comparison | 0 errors, 17 informational warnings |
+
+The validation and snapshot-comparison results above refer to the
+restored Submission 2 database. The working lake includes later
+experimental improvements and is not identical to the submitted snapshot.
+
+### Project documentation
+
+- [Demo and reproduction commands](DEMO.md)
+- [Submission 2 findings report](submission2/findings.pdf)
+- [PaperQA2 comparison and evaluation](docs/evaluation.md)
+- [Annotated held-out paper](kdb/annotated/2510.13626.pdf)
+
+The evaluation documents both successful answers and limitations,
+including experimental-condition labeling and differences between
+the historical submission and subsequent improvements.
+
+---
+
 ## Grounded answers for mission-critical work
 
 A language model writes fluent, confident text whether or not a source supports it. In a chat
@@ -433,7 +475,7 @@ with your restored database location.
 
     uv run kdb --config /path/to/restored-lake/kdb.toml --kdb ./kdb ask "What is RIPT-VLA's success rate on LIBERO-Spatial?"
 
-Expected answer: **85.8%**, supported by page 32 of LIBERO-Plus.
+Historical snapshot 199 contains an **85.8%** LIBERO-Spatial aggregate result supported by page 32 of the RIPT-VLA paper. This is **not** the LIBERO-Plus Original success rate, which is **97.5%** in Table 1 on page 3. The original condition labeling was corrected during subsequent evaluation; see [the evaluation report](docs/evaluation.md).
 
 **Display evidence and annotated PDF:**
 
