@@ -1,3 +1,15 @@
+## Final Submission Links
+
+The project source code, database exports, and demonstration materials are available below.
+
+- **GitHub repository:** https://github.com/shrutivaghasia15/physical-ai-kdb
+- **Google Drive submission folder:** https://drive.google.com/drive/folders/1CBCM3ARh9JIgatBnxZWHzd2idN94ehmZ?usp=drive_link
+- **Demonstration video:** https://drive.google.com/file/d/1BnNximjRdt9VKFdoF-AP4qRdP4LDV1dQ/view?usp=drive_link
+
+The Google Drive folder contains both submission snapshots, the findings report, supporting PDFs, and the demonstration video.
+
+---
+
 # Physical AI Knowledge DB (kDB)
 
 Student project for Introduction to AI. The project page on aegean.ai describes the task:
