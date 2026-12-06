@@ -4,7 +4,7 @@ The project source code, database exports, and demonstration materials are avail
 
 - **GitHub repository:** https://github.com/shrutivaghasia15/physical-ai-kdb
 - **Google Drive submission folder:** https://drive.google.com/drive/folders/1T22-JuBy86mGBYJWTzuAQmjDEug-WC0Z
-- **Demonstration video:** `04_Demonstration/Physical_AI_kDB_Final_Demo.mp4` (inside the Google Drive submission folder)
+- **Demonstration video:** [Watch the Physical AI kDB walkthrough](https://drive.google.com/file/d/1ERMT4vdegS1WaOi3RlqtD1PVgt43m6Ux/view) (Google Drive)
 
 The Google Drive folder contains both submission snapshots, the findings report, supporting PDFs, and the demonstration video.
 
