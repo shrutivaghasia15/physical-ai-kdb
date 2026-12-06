@@ -33,7 +33,7 @@ The modified model and dataset records retain prior evidence while incorporating
 
 **Robustness:** LIBERO-Plus reports sensitivity of VLA performance to perturbations, including camera viewpoint and robot initial-state changes (p. 1). This qualifies interpretations of results measured under original conditions: an original-setting success rate is not, by itself, evidence of robustness under perturbations.
 
-**Training-role correction:** The OpenVLA → Open X-Embodiment relationship was changed from `fine-tuning` to `pretraining`, supported by LIBERO-Plus p. 16. This corrects the database's training-role classification; it does not establish that OpenVLA was never fine-tuned on other data.
+**Training-role revision:** The OpenVLA → Open X-Embodiment relationship changed from `fine-tuning` to `pretraining` in the database. The original OpenVLA paper (2406.09246, p. 2) describes fine-tuning a pretrained vision-language backbone on Open X-Embodiment trajectories, whereas LIBERO-Plus (2510.13626, p. 16) describes OpenVLA as pretrained on Open X-Embodiment before supervised fine-tuning. These descriptions reflect different training-stage terminology, not a proven contradiction. The database revision follows the held-out paper's classification.
 
 **Additional grounded knowledge:** RIPT-VLA's reinforcement-learning post-training (p. 18), WorldVLA's action-world modeling (p. 17), and NORA's Open X-Embodiment pretraining (p. 17) extend the original knowledge base.
 
