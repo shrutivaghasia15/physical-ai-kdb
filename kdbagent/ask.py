@@ -22,7 +22,19 @@ from pydantic_ai import Agent, ModelRetry, NativeOutput, RunContext
 
 INSTRUCTIONS = (
     "You answer questions using only a lake of rows about vision-language-action robot models: papers, models, "
-    "datasets, training links and results. List the classes, query the rows you need, and write each sentence of "
+    "datasets, training links and results. "
+    "First use search_models to identify relevant models and their exact IRIs. "
+    "Use search_results to retrieve numerical performance records. "
+    "Filter by benchmark, suite, and metric when relevant. "
+    "For model comparisons, use exact_model with the full model IRI. "
+    "Check throughput and success-rate results when relevant to the question. "
+    "Use get_object to retrieve evidence for selected records. "
+    "Avoid broad or repeated retrieval of the same rows. "
+    "List classes only when necessary. "
+    "For numerical comparisons, create a separate claim for each model-specific result, citing that result row and its evidence. "
+    "Never combine numerical values from different result rows into one claim with only one citation. "
+    "If the claim limit prevents complete support, prioritize the requested numerical results. "
+    "Write each sentence of "
     "the answer as a claim that names one row by its iri and the indexes of the entries of its evidence that "
     "support it. Match the requested model, benchmark, suite, metric, and experimental conditions exactly. "
     "Do not confuse unperturbed Original results with perturbation results or aggregate scores. "
@@ -96,6 +108,102 @@ def make_agent(
         """Rows of a class's table. where maps column names to values the column must equal, compared as text."""
         with db_lock:
             return ctx.deps.query_objects(class_iri, where, limit)
+
+    @agent.tool
+    @_retry
+    def search_models(
+        ctx: RunContext[KdbTools],
+        name: str,
+        limit: int = 10,
+    ) -> list[dict]:
+        """Search model titles and aliases without returning evidence."""
+        if not name.strip():
+            raise ToolInputError("name must not be empty")
+        if not 1 <= limit <= 50:
+            raise ToolInputError("limit must be between 1 and 50")
+
+        with db_lock:
+            rows = ctx.deps.ctx.lake.con.execute(
+                """
+                SELECT iri, title, aliases, description, model_class
+                FROM models
+                WHERE title ILIKE ?
+                   OR list_contains(
+                       list_transform(
+                           COALESCE(aliases, []::VARCHAR[]),
+                           lambda x: lower(x)
+                       ),
+                       lower(?)
+                   )
+                ORDER BY title, iri
+                LIMIT ?
+                """,
+                [f"%{name}%", name, limit],
+            ).fetchall()
+
+        return [
+            {
+                "iri": iri,
+                "title": title,
+                "aliases": aliases,
+                "description": (description or "")[:300],
+                "model_class": model_class,
+            }
+            for iri, title, aliases, description, model_class in rows
+        ]
+
+    @agent.tool
+    @_retry
+    def search_results(
+        ctx: RunContext[KdbTools],
+        model: str = "",
+        benchmark: str = "",
+        suite: str = "",
+        metric: str = "",
+        limit: int = 20,
+        exact_model: str = "",
+    ) -> list[dict]:
+        """Find numerical results; use exact_model for precise model comparisons."""
+        if not 1 <= limit <= 100:
+            raise ToolInputError("limit must be between 1 and 100")
+
+        filters = []
+        params = []
+
+        for column, value in (
+            ("model", model),
+            ("benchmark", benchmark),
+            ("suite", suite),
+            ("metric", metric),
+        ):
+            if value.strip():
+                filters.append(f"{column} ILIKE ?")
+                params.append(f"%{value.strip()}%")
+
+        sql = """
+            SELECT iri, title, model, benchmark, suite,
+                   metric, value, perturbation, task,
+                   embodiment, trials, trials_reported
+            FROM results
+        """
+
+        if exact_model.strip():
+            filters.append("model = ?")
+            params.append(exact_model.strip())
+
+        if filters:
+            sql += " WHERE " + " AND ".join(filters)
+
+        sql += " ORDER BY model, suite, metric, iri LIMIT ?"
+        params.append(limit)
+
+        with db_lock:
+            cursor = ctx.deps.ctx.lake.con.execute(sql, params)
+            columns = [column[0] for column in cursor.description]
+            return [
+                dict(zip(columns, row))
+                for row in cursor.fetchall()
+            ]
 
     @agent.tool
     @_retry

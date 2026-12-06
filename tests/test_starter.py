@@ -556,3 +556,182 @@ def test_a_model_run_that_fails_is_a_clear_message(initialized, monkeypatch, cap
     assert kdb(initialized, "ask", "What is OpenVLA?") == 1
     assert capsys.readouterr().err == ("kdb ask: the model run failed: Exceeded maximum retries (1) for output "
                                        "validation\n")
+
+
+def test_search_models_compact_alias_lookup(ctx):
+    from pydantic_ai.messages import ToolReturnPart
+
+    iri = ctx.iri_base + "models/compact-search-test"
+    UpsertObjects().submit(ctx, {
+        "class_iri": MODEL,
+        "rows": [{
+            "iri": iri,
+            "title": "Compact Search Test",
+            "aliases": ["CST-Alias"],
+            "description": "A test model.",
+            "evidence": [],
+        }],
+    })
+
+    observed = []
+
+    def respond(messages, info):
+        for message in messages:
+            for part in message.parts:
+                if isinstance(part, ToolReturnPart) and part.tool_name == "search_models":
+                    observed.extend(part.content)
+                    return ModelResponse(parts=[
+                        TextPart(json.dumps({
+                            "answerable": False,
+                            "claims": [],
+                            "note": "Search verified.",
+                        }))
+                    ])
+        return ModelResponse(parts=[
+            ToolCallPart("search_models", {"name": "CST-Alias"})
+        ])
+
+    ask.make_agent(FunctionModel(respond)).run_sync(
+        "Find the test model.",
+        deps=KdbTools(ctx.root, ctx=ctx),
+    )
+
+    assert len(observed) == 1
+    assert observed[0]["iri"] == iri
+    assert "evidence" not in observed[0]
+
+
+def test_search_results_filters_model_and_suite(ctx):
+    from pydantic_ai.messages import ToolReturnPart
+
+    model_iri = ctx.iri_base + "models/search-result-test"
+    result_iri = ctx.iri_base + "results/search-result-test"
+
+    UpsertObjects().submit(ctx, {
+        "class_iri": MODEL,
+        "rows": [{
+            "iri": model_iri,
+            "title": "Search Result Test Model",
+            "evidence": [],
+        }],
+    })
+
+    UpsertObjects().submit(ctx, {
+        "class_iri": RESULT,
+        "rows": [{
+            "iri": result_iri,
+            "title": "Search result test: 86.5%",
+            "model": model_iri,
+            "suite": ROBOTICS + "benchmarks/libero-long",
+            "benchmark": ROBOTICS + "benchmarks/libero",
+            "metric": "success rate (%)",
+            "value": 86.5,
+            "trials_reported": False,
+            "evidence": [],
+        }],
+    })
+
+    observed = []
+
+    def respond(messages, info):
+        for message in messages:
+            for part in message.parts:
+                if isinstance(part, ToolReturnPart) and part.tool_name == "search_results":
+                    observed.extend(part.content)
+                    return ModelResponse(parts=[
+                        TextPart(json.dumps({
+                            "answerable": False,
+                            "claims": [],
+                            "note": "Results verified.",
+                        }))
+                    ])
+        return ModelResponse(parts=[
+            ToolCallPart("search_results", {
+                "model": "search-result-test",
+                "suite": "libero-long",
+                "limit": 10,
+            })
+        ])
+
+    ask.make_agent(FunctionModel(respond)).run_sync(
+        "Find the numerical result.",
+        deps=KdbTools(ctx.root, ctx=ctx),
+    )
+
+    assert len(observed) == 1
+    assert observed[0]["iri"] == result_iri
+    assert observed[0]["value"] == 86.5
+    assert "evidence" not in observed[0]
+
+
+def test_search_results_exact_model_excludes_similar_names(ctx):
+    """Exact model filtering must distinguish OpenVLA from OpenVLA-OFT."""
+    from pydantic_ai.messages import ToolReturnPart
+
+    base = ctx.iri_base + "models/"
+    model_a = base + "openvla"
+    model_b = base + "openvla-oft"
+
+    for iri, title in [
+        (model_a, "OpenVLA"),
+        (model_b, "OpenVLA-OFT"),
+    ]:
+        UpsertObjects().submit(ctx, {
+            "class_iri": MODEL,
+            "rows": [{
+                "iri": iri,
+                "title": title,
+                "evidence": [],
+            }],
+        })
+
+    for model_iri, value in [(model_a, 4.2), (model_b, 108.8)]:
+        UpsertObjects().submit(ctx, {
+            "class_iri": RESULT,
+            "rows": [{
+                "iri": ctx.iri_base + f"results/throughput-{value}",
+                "title": f"Throughput: {value} Hz",
+                "model": model_iri,
+                "suite": ROBOTICS + "benchmarks/libero-long",
+                "metric": "Action generation throughput (Hz)",
+                "value": value,
+                "trials_reported": False,
+                "evidence": [],
+            }],
+        })
+
+    observed = []
+
+    def respond(messages, info):
+        for message in messages:
+            for part in message.parts:
+                if (
+                    isinstance(part, ToolReturnPart)
+                    and part.tool_name == "search_results"
+                ):
+                    observed.extend(part.content)
+                    return ModelResponse(parts=[
+                        TextPart(json.dumps({
+                            "answerable": False,
+                            "claims": [],
+                            "note": "Exact model filtering verified.",
+                        }))
+                    ])
+
+        return ModelResponse(parts=[
+            ToolCallPart("search_results", {
+                "exact_model": model_a,
+                "suite": "libero-long",
+                "limit": 10,
+            })
+        ])
+
+    ask.make_agent(FunctionModel(respond)).run_sync(
+        "Find OpenVLA throughput only.",
+        deps=KdbTools(ctx.root, ctx=ctx),
+    )
+
+    assert len(observed) == 1
+    assert observed[0]["model"] == model_a
+    assert observed[0]["value"] == 4.2
+    assert "evidence" not in observed[0]
