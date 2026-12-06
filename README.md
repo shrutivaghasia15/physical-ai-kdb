@@ -3,8 +3,8 @@
 The project source code, database exports, and demonstration materials are available below.
 
 - **GitHub repository:** https://github.com/shrutivaghasia15/physical-ai-kdb
-- **Google Drive submission folder:** https://drive.google.com/drive/folders/1CBCM3ARh9JIgatBnxZWHzd2idN94ehmZ?usp=drive_link
-- **Demonstration video:** https://drive.google.com/file/d/1BnNximjRdt9VKFdoF-AP4qRdP4LDV1dQ/view?usp=drive_link
+- **Google Drive submission folder:** https://drive.google.com/drive/folders/1T22-JuBy86mGBYJWTzuAQmjDEug-WC0Z
+- **Demonstration video:** `04_Demonstration/Physical_AI_kDB_Final_Demo.mp4` (inside the Google Drive submission folder)
 
 The Google Drive folder contains both submission snapshots, the findings report, supporting PDFs, and the demonstration video.
 
@@ -42,7 +42,9 @@ Each grounded claim links to its source paper, page, and evidence region.
 | Submission 2 | Snapshot 201; 31 papers |
 | Research PDFs | 31 |
 | Annotated PDFs | 31 |
-| Automated tests | 73 passed |
+| Automated tests (historical Submission 2) | 73 passed |
+| Automated tests (latest optimized implementation) | 79 passed |
+| Optimized retrieval | 75.36% fewer tokens across two measured questions |
 | Structural validation | 0 errors, 0 warnings |
 | Evidence grounding | 0 errors, 0 warnings |
 | Historical snapshot comparison | 0 errors, 17 informational warnings |
@@ -56,6 +58,7 @@ experimental improvements and is not identical to the submitted snapshot.
 - [Demo and reproduction commands](DEMO.md)
 - [Submission 2 findings report](submission2/findings.pdf)
 - [PaperQA2 comparison and evaluation](docs/evaluation.md)
+- [Token optimization evaluation](docs/token_optimization.md)
 - [Annotated held-out paper](kdb/annotated/2510.13626.pdf)
 
 The evaluation documents both successful answers and limitations,
